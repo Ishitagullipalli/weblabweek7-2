@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6;
+        }
+        .box {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+        }
+        textarea {
+            resize: none;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>User Registration</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Username</label>
+        <input type="text" id="username">
+        <div class="error" id="userError"></div>
+
+        <label>Age</label>
+        <input type="number" id="age">
+        <div class="error" id="ageError"></div>
+
+        <label>Email</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <div class="error" id="passError"></div>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+
+        <label>Address</label>
+        <textarea id="address" rows="3"></textarea>
+        <div class="error" id="addressError"></div>
+
+        <label>Country</label>
+        <select id="country">
+            <option value="">--Select Country--</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Australia</option>
+        </select>
+        <div class="error" id="countryError"></div>
+
+        <input type="checkbox" id="terms"> I agree to Terms & Conditions
+        <div class="error" id="termsError"></div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    let username = document.getElementById("username").value.trim();
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let mobile = document.getElementById("mobile").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let country = document.getElementById("country").value;
+    let terms = document.getElementById("terms").checked;
+
+    document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+    if (username.length < 5) {
+        document.getElementById("userError").innerText =
+            "Username must be at least 5 characters";
+        valid = false;
+    }
+
+    if (age < 18 || age > 60) {
+        document.getElementById("ageError").innerText =
+            "Age must be between 18 and 60";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText =
+            "Enter a valid email";
+        valid = false;
+    }
+
+    let passPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passPattern.test(password)) {
+        document.getElementById("passError").innerText =
+            "Password must contain 1 uppercase & 1 number";
+        valid = false;
+    }
+
+    let mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+        document.getElementById("mobileError").innerText =
+            "Enter a valid 10-digit mobile number";
+        valid = false;
+    }
+
+    if (address.length < 10) {
+        document.getElementById("addressError").innerText =
+            "Address must be at least 10 characters";
+        valid = false;
+    }
+
+    if (country === "") {
+        document.getElementById("countryError").innerText =
+            "Please select a country";
+        valid = false;
+    }
+
+    if (!terms) {
+        document.getElementById("termsError").innerText =
+            "You must accept terms & conditions";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Registration Successful!");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
